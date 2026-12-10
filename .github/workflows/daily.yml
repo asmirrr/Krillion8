@@ -1,0 +1,58 @@
+name: Daily Krillion
+on:
+  schedule:
+    - cron: '43 0 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['krillion8/**', '.github/workflows/daily.yml']
+
+permissions:
+  contents: write
+concurrency:
+  group: daily-krillion-main
+  cancel-in-progress: false
+
+jobs:
+  solve:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test solver
+        run: python -m unittest discover -s tests -v
+      - name: Select corpus cache
+        id: corpus
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: .cache/enwiki-titles.gz
+          key: enwiki-titles-v1-${{ steps.corpus.outputs.month }}
+      - name: Retrieve, solve and verify
+        shell: bash
+        run: |
+          set -eu
+          day=$(TZ=America/New_York date +%F)
+          for delay in 0 120 600 1200 1800; do
+            sleep "$delay"
+            if python -m krillion8 --date "$day"; then exit 0; fi
+          done
+          exit 1
+      - name: Publish new dated record
+        shell: bash
+        run: |
+          set -eu
+          git add -- public/solutions/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish verified Krillion solution'
+          git pull --rebase origin main
+          git push origin HEAD:main

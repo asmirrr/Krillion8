@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a country ending in -ia",
+      "answer": "Saint Lucia",
+      "points": 100,
+      "candidateSource": "prior dives"
+    },
+    {
+      "round": 2,
+      "prompt": "Name a bone or joint in the human body",
+      "answer": "Vomer",
+      "points": 85,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 3,
+      "prompt": "Name something used to do laundry",
+      "answer": "Endod",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 4,
+      "prompt": "Name a pet supply",
+      "answer": "MSM",
+      "points": 85,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 5,
+      "prompt": "Name a surgery or procedure people get for cosmetic reasons",
+      "answer": "DHI",
+      "points": 85,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 6,
+      "prompt": "Name a part of a musical instrument",
+      "answer": "Lipstick pickup",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 7,
+      "prompt": "Name something a weather forecast predicts",
+      "answer": "Thunderstorm asthma",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    }
+  ],
+  "total": 655,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-11-30/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-11-30-question/"
+  },
+  "verifiedAt": "2026-12-10T00:33:32.223337+00:00"
+}

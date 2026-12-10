@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krillion8</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: white; color: #202124; font: 1rem/1.5 system-ui, sans-serif; }
+    main { min-height: 100svh; display: grid; place-content: center; justify-items: center; padding: 1.5rem; text-align: center; }
+    h1 { margin: 0; font-size: 2.25rem; letter-spacing: -.04em; }
+    time { margin: .3rem 0 1.25rem; }
+    button { font: inherit; padding: .45rem 1.2rem; cursor: pointer; }
+    ol { text-align: start; padding-inline-start: 1.6rem; max-width: 32rem; overflow-wrap: anywhere; }
+    li { margin-block: .3rem; }
+  </style>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <h1>Krillion8</h1>
+    <time id="day"></time>
+    <button type="button" id="uncover" aria-expanded="false" aria-controls="solution">Uncover</button>
+    <div id="solution" aria-live="polite" hidden></div>
+  </main>
+</body>
+</html>

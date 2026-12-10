@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/solutions/:file",
+      "destination": "https://raw.githubusercontent.com/asmirrr/Krillion8/main/public/solutions/:file"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/solutions/:file",
+      "headers": [{"key": "Cache-Control", "value": "no-store"}]
+    }
+  ]
+}

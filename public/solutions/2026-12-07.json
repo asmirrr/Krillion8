@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-07",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name something that comes in pairs",
+      "answer": "Bo",
+      "points": 85,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 2,
+      "prompt": "Name a TV show that has a movie based on it",
+      "answer": "The Quatermass Experiment",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 3,
+      "prompt": "Name a city in China or Russia (towns count too)",
+      "answer": "Dubna",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 4,
+      "prompt": "Name a procedure you can get at the dentist",
+      "answer": "HIFU",
+      "points": 85,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 5,
+      "prompt": "Name a brand of headphones or earbuds",
+      "answer": "Baldwin",
+      "points": 100,
+      "candidateSource": "prior dives"
+    },
+    {
+      "round": 6,
+      "prompt": "Name an area of law a lawyer can specialize in",
+      "answer": "ESG",
+      "points": 85,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 7,
+      "prompt": "Name an app with at least 100,000 ratings on the App Store (in any country)",
+      "answer": "Wooden Fish",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    }
+  ],
+  "total": 655,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-07/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-07-question/"
+  },
+  "verifiedAt": "2026-12-10T00:33:30.773987+00:00"
+}
