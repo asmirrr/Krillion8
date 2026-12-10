@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-09",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a watch brand",
+      "answer": "Tikker",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 2,
+      "prompt": "Name two countries that share a land border (like USA, Mexico)",
+      "answer": "Botswana and Zambia",
+      "points": 100,
+      "candidateSource": "country borders"
+    },
+    {
+      "round": 3,
+      "prompt": "Name an actor who played a protagonist in a movie released in theaters in 2026",
+      "answer": "Jason David Frank",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 4,
+      "prompt": "Name a car model",
+      "answer": "Amphicar 770",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 5,
+      "prompt": "Name a current or former member of a band or music group with 1M+ monthly listeners on Spotify",
+      "answer": "Jason Everman",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 6,
+      "prompt": "Name a style of shirt, pants, or shorts (fabric alone doesn’t count)",
+      "answer": "Jackie Howe",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 7,
+      "prompt": "Name a player who’s played in a men’s or women’s FIFA World Cup",
+      "answer": "Héctor Castro",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    }
+  ],
+  "total": 700,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-09/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-09-question/"
+  },
+  "verifiedAt": "2026-12-10T00:36:07.437456+00:00"
+}
