@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name an app that shows your location on a map",
+      "answer": "3T",
+      "points": 85,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 2,
+      "prompt": "Name something a waiter brings to your table other than food or drinks",
+      "answer": "Saddle",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 3,
+      "prompt": "Name something designed to be swung by hand",
+      "answer": "Slapstick",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 4,
+      "prompt": "Name a country entirely south of the equator",
+      "answer": "Burundi",
+      "points": 100,
+      "candidateSource": "prior dives"
+    },
+    {
+      "round": 5,
+      "prompt": "Name a kind of suit you can wear",
+      "answer": "Jade burial suit",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 6,
+      "prompt": "Name a fruit with a part inside that people usually don’t eat (or eat separately from the flesh)",
+      "answer": "Pequi",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    },
+    {
+      "round": 7,
+      "prompt": "Name an action movie (1,000+ IMDb votes)",
+      "answer": "Who Killed Captain Alex?",
+      "points": 100,
+      "candidateSource": "Wikipedia"
+    }
+  ],
+  "total": 685,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-12/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-12-question/"
+  },
+  "verifiedAt": "2026-12-12T21:04:35.138835+00:00"
+}
