@@ -5,6 +5,7 @@ import re
 import shutil
 import time
 from html.parser import HTMLParser
+from html import unescape
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from http.client import HTTPException
@@ -74,14 +75,29 @@ class RoundHeadings(HTMLParser):
             self.in_round_header = False
 
 
-def load_puzzle(day):
+def load_puzzle(day, *, fetch=None):
+    get = fetch or download
+    get_json = read_json if fetch is None else lambda url: json.loads(fetch(url))
     manifest_url = f"{MANIFEST}/{day}/meta.json"
     base = f"https://krillion.vip/today/krillion-{day}-question/"
-    manifest = read_json(manifest_url)
+    try:
+        manifest = get_json(manifest_url)
+    except (Unavailable, HTTPError):
+        # Some manifests arrive late. Accept a second independent archive only
+        # when its canonical date and all seven headings match the scoring site.
+        manifest_url = f"https://krillionanswers.com/archive/{day}/"
+        archive = get(manifest_url).decode("utf-8")
+        meta = RoundHeadings()
+        meta.feed(archive)
+        titles = [unescape(t) for t in re.findall(r"<h2>([^<>]+)</h2>", archive)]
+        if meta.canonical != manifest_url or len(titles) != 7:
+            raise Unavailable(f"No independent seven-prompt manifest for {day}")
+        manifest = dict(mode="daily", game_id=day, rounds=7,
+                        prompts=[dict(round=i, prompt=t) for i, t in enumerate(titles, 1)])
     if (manifest.get("mode"), manifest.get("game_id"), manifest.get("rounds")) != ("daily", day, 7):
         raise Unavailable(f"Manifest does not identify seven daily rounds for {day}")
     headings = RoundHeadings()
-    headings.feed(download(base).decode("utf-8"))
+    headings.feed(get(base).decode("utf-8"))
     rounds = [(p["round"], p["prompt"]) for p in manifest["prompts"]]
     if ([n for n, _ in rounds] != list(range(1, 8)) or
             any(not isinstance(q, str) or not q.strip() for _, q in rounds) or
@@ -90,7 +106,7 @@ def load_puzzle(day):
         raise Unavailable(f"Dated sources disagree on the seven prompts for {day}")
     tables = []
     for n, _ in rounds:
-        sheet = read_json(f"{base}p{n}.json")
+        sheet = get_json(f"{base}p{n}.json")
         if not isinstance(sheet, dict) or not sheet or sheet.keys() - SCORES.keys():
             raise Unavailable(f"Unknown score table in round {n}")
         table = {}
