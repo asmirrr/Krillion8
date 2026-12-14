@@ -1,0 +1,43 @@
+name: Daily research
+on:
+  schedule:
+    - cron: '23 0 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: krillion-research
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s tests -v
+      - id: corpus
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: .cache/enwiki-titles.gz
+          key: enwiki-titles-v1-${{ steps.corpus.outputs.month }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .cache/wiktionary-*.gz
+            .cache/onet-31.csv
+          key: research-catalogues-v1-${{ steps.corpus.outputs.month }}
+      - run: python -m krillion8.research
+        id: collect
+      - name: Save discoveries and run log
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
+        run: bash .github/scripts/publish-data.sh state/candidates.json state/research.json state/research-errors.json

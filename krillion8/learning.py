@@ -121,7 +121,16 @@ def records(directory=SOLUTIONS):
 
 
 if __name__ == "__main__":
-    summary = performance(records())
+    archive = records()
+    summary = performance(archive)
+    events = read(STATE / "solver-events.json", [])
+    research = read(STATE / "research.json", {}).get("runs", [])
+    def latest(values):
+        return max((v for v in values if v), default=None)
+    summary["lastRetrieval"] = latest([r.get("retrievedAt") for r in archive]
+                                      + [e["time"] for e in events if e["event"] == "retrieved"])
+    summary["lastSolve"] = latest([r.get("verifiedAt") for r in archive])
+    summary["lastResearch"] = research[-1] if research else None
     save(STATE / "performance.json", summary)
     print(f"{len(summary['days'])} dives, mean {summary['average']}/700; "
           f"{summary['totalGain']} incremental points from research.")

@@ -3,7 +3,14 @@ on:
   schedule:
     - cron: '43 0 * * *'
       timezone: America/New_York
+    - cron: '43 12 * * *'
+      timezone: America/New_York
   workflow_dispatch:
+    inputs:
+      date:
+        description: Optional released date to recover
+        required: false
+        type: string
   push:
     branches: [main]
     paths: ['krillion8/**', '.github/workflows/daily.yml']
@@ -27,7 +34,9 @@ jobs:
         with:
           python-version: '3.13'
       - name: Test solver
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m unittest discover -s tests -p test_solver.py -v
+          python -m unittest discover -s tests -p test_learning.py -v
       - name: Select corpus cache
         id: corpus
         run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
@@ -36,23 +45,18 @@ jobs:
           path: .cache/enwiki-titles.gz
           key: enwiki-titles-v1-${{ steps.corpus.outputs.month }}
       - name: Retrieve, solve and verify
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
         shell: bash
         run: |
           set -eu
-          day=$(TZ=America/New_York date +%F)
+          day=${REQUESTED_DATE:-$(TZ=America/New_York date +%F)}
+          [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
           for delay in 0 120 600 1200 1800; do
             sleep "$delay"
-            if python -m krillion8 --date "$day"; then exit 0; fi
+            if python -m krillion8 --date "$day" --log state/solver-events.json; then exit 0; fi
           done
           exit 1
-      - name: Publish new dated record
-        shell: bash
-        run: |
-          set -eu
-          git add -- public/solutions/
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Publish verified Krillion solution'
-          git pull --rebase origin main
-          git push origin HEAD:main
+      - name: Publish verified records and solver events
+        if: ${{ !cancelled() }}
+        run: bash .github/scripts/publish-data.sh public/solutions state/solver-events.json

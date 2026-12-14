@@ -1,0 +1,31 @@
+name: Performance analysis
+on:
+  schedule:
+    - cron: '27 4 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Daily Krillion"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: krillion-analysis
+  cancel-in-progress: false
+jobs:
+  analyze:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m krillion8.learning
+      - run: bash .github/scripts/publish-data.sh state/performance.json
