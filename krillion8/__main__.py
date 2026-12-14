@@ -3,6 +3,7 @@ import json
 import os
 import sys
 from collections import defaultdict
+from itertools import chain
 from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -10,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 from .candidates import candidates
 from .sources import SCORES, Unavailable, load_puzzle
+from .learning import STATE, SOLUTIONS, eligible, read, record_event, stamp
 
 
 def puzzle_day(now):
@@ -25,8 +27,11 @@ def solve(prompts, tables, guesses):
         for answer, points in table.items():
             index[answer.casefold()].append((n, answer, points))
     best = [None] * len(prompts)
+    baseline = [0] * len(prompts)
     for guess, origin in guesses:
         for n, answer, points in index.get(guess.casefold(), ()):
+            if not origin.startswith("research/"):
+                baseline[n] = max(baseline[n], points)
             rank = (-points, len(answer), answer)
             if best[n] is None or rank < best[n][0]:
                 best[n] = (rank, answer, origin)
@@ -38,7 +43,8 @@ def solve(prompts, tables, guesses):
         if tables[n].get(answer) != -rank[0]:
             raise Unavailable(f"Score verification failed for round {n + 1}")
         results.append(dict(round=n + 1, prompt=prompts[n], answer=answer,
-                            points=-rank[0], candidateSource=origin))
+                            points=-rank[0], candidateSource=origin, baselinePoints=baseline[n],
+                            ceiling=max(tables[n].values())))
     return results
 
 
@@ -86,6 +92,8 @@ def main():
     parser.add_argument("--date", type=date.fromisoformat, help="Replay a released YYYY-MM-DD")
     parser.add_argument("--output", type=Path, default=Path("public/solutions"))
     parser.add_argument("--cache", type=Path, default=Path(".cache"))
+    parser.add_argument("--state", type=Path, default=STATE)
+    parser.add_argument("--log", type=Path, help="Persist operational events for automation")
     args = parser.parse_args()
     today = puzzle_day(datetime.now(timezone.utc))
     if args.date and args.date > today:
@@ -93,11 +101,21 @@ def main():
     day = (args.date or today).isoformat()
     if already_saved(args.output / f"{day}.json", day):
         return
-    prompts, tables, sources = load_puzzle(day)
-    rounds = solve(prompts, tables, candidates(day, args.cache))
+    try:
+        prompts, tables, sources = load_puzzle(day)
+        retrieved = stamp()
+        record_event(args.log, day, "retrieved")
+        archived = read(SOLUTIONS / f"{day}.json", {})
+        cutoff = datetime.fromisoformat(archived["verifiedAt"]) if archived.get("verifiedAt") else None
+        pool = eligible(args.state / "candidates.json", day, cutoff)
+        rounds = solve(prompts, tables, chain(candidates(day, args.cache), pool))
+    except Exception as error:
+        record_event(args.log, day, "failed", error)
+        raise
     record = dict(date=day, rounds=rounds, total=sum(r["points"] for r in rounds),
-                  sources=sources, verifiedAt=datetime.now(timezone.utc).isoformat())
+                  sources=sources, retrievedAt=retrieved, verifiedAt=stamp())
     publish(record, args.output)
+    record_event(args.log, day, "solved", record["total"])
     print(f"Verified {day}: seven rounds, {record['total']}/700")
 
 
