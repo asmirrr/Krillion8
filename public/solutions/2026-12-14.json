@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-14",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a vehicle you steer without a steering wheel",
+      "answer": "Chukudu",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a song by Rihanna, Bruno Mars, Adele, Beyoncé, Ed Sheeran or The Weeknd",
+      "answer": "Sausage Rolls for Everyone",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a type of cheese or a type of yogurt (flavors don’t count)",
+      "answer": "Brouère",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a city or town in France, Spain, Germany, Switzerland, or Austria",
+      "answer": "Herzogenaurach",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a job where you wear gloves",
+      "answer": "Dyer",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a one-word animal with a double letter (like rabbit)",
+      "answer": "Sparklemuffin",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a man-made object with legs",
+      "answer": "Strandbeest",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 685,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-14/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-14-question/"
+  },
+  "retrievedAt": "2026-12-14T21:47:44.607823+00:00",
+  "verifiedAt": "2026-12-14T21:47:56.629137+00:00"
+}
