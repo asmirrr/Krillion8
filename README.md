@@ -75,7 +75,7 @@ Every new solution records each round's best baseline score, chosen score, sourc
 
 The solver can use same-day discoveries that reached Git before its checkout. A missing or malformed optional pool falls back to the original search. Historical replays exclude future discoveries and discoveries later than an existing result’s verification timestamp. Research and analysis never edit solver code or published results. A verified 700 requires seven actual 100-point matches.
 
-Run the processes from the repository root. For independent experiments, pass `--state .cache/trial` to both research and the solver, and `--output .cache/trial-results` to the solver.
+Run the processes from the repository root. For independent experiments, pass `--state .cache/trial` to both research and the solver, and `--output .cache/trial-results` to the solver. To exercise live requests and duplicate prevention on an ephemeral runner, select **Daily research → Run workflow → validate**. Validation writes only to disposable storage.
 
 ```sh
 python -m krillion8.research

@@ -4,6 +4,11 @@ on:
     - cron: '23 0 * * *'
       timezone: America/New_York
   workflow_dispatch:
+    inputs:
+      validate:
+        description: Run a live research pass in disposable storage without publishing
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -37,8 +42,25 @@ jobs:
             .cache/onet-31.csv
             .cache/wordnet.zip
           key: research-catalogues-v1-${{ steps.corpus.outputs.month }}
+      - name: Validate a fresh research pass
+        if: inputs.validate
+        run: |
+          python -m krillion8.research --state .cache/validation
+          python -m krillion8.research --state .cache/validation
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from krillion8.learning import key
+          folder = Path(".cache/validation")
+          rows = json.loads((folder/"candidates.json").read_bytes())
+          runs = json.loads((folder/"research.json").read_bytes())["runs"]
+          assert len(runs) == 1 and runs[0]["queries"] > 0
+          assert len({key(r["name"]) for r in rows}) == len(rows) > 0
+          assert all(r["url"] and r["source"] and r["firstSeen"] for r in rows)
+          PY
       - run: python -m krillion8.research
+        if: ${{ !inputs.validate }}
         id: collect
       - name: Save discoveries and run log
-        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
+        if: ${{ !cancelled() && !inputs.validate && steps.collect.outcome != 'skipped' }}
         run: bash .github/scripts/publish-data.sh state/candidates.json state/research.json state/research-errors.json
