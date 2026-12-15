@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-15",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name something designed to spray water",
+      "answer": "Hydraulophone",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a movie where the main character is female (1,000+ IMDb votes)",
+      "answer": "Ninotchka",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a way to move on foot",
+      "answer": "Mog",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a real spoken language that doesn’t end in -an, -ish, or -ese",
+      "answer": "Guugu Yimithirr",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name an animal with spots or stripes",
+      "answer": "Batman hoverfly",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a fictional restaurant, café, or bar",
+      "answer": "The Moon Under Water",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name something that physically retracts",
+      "answer": "Goblin shark jaws",
+      "points": 100,
+      "candidateSource": "research/WordNet + Wiktionary",
+      "baselinePoints": 85,
+      "ceiling": 100
+    }
+  ],
+  "total": 700,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2026-12-15/",
+    "grading": "https://krillion.vip/today/krillion-2026-12-15-question/",
+    "promptIdentity": "https://krillionanswers.com/archive/2026-12-15/"
+  },
+  "retrievedAt": "2026-12-15T21:37:36.640125+00:00",
+  "verifiedAt": "2026-12-15T21:37:49.471815+00:00"
+}
