@@ -5,10 +5,20 @@ from datetime import datetime
 from pathlib import Path
 
 from krillion8.__main__ import solve
-from krillion8.learning import eligible, performance, record_event, save
+from krillion8.learning import eligible, performance, prior_lessons, record_event, remember_dive, save
 
 
 class LearningTests(unittest.TestCase):
+    def test_after_game_learning_is_only_eligible_on_later_dives(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lessons.json"
+            rows = solve(["Name an animal"], [{"missed": 100, "guessed": 60}], [("guessed", "Wikipedia")])
+            record = dict(date="2026-12-14", rounds=rows, sources=dict(grading="https://example.org/"))
+            remember_dive(path, record, [{"missed": 100, "guessed": 60}])
+            self.assertEqual(prior_lessons(path, record["date"]), [])
+            self.assertEqual([a for a, _ in prior_lessons(path, "9999-01-01")], ["guessed", "missed"])
+            self.assertEqual(prior_lessons(path, "2026-12-15", datetime.fromisoformat("2000-01-01T05:00:00+00:00")), [])
+
     def test_verified_increment_and_rescued_round(self):
         tables = [{"Base": 60, "Extra": 100}, {"Extra": 85}, {"Base": 100, "Extra": 10}]
         rows = solve(["animal", "country", "brand"], tables,

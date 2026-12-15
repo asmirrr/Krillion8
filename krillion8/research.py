@@ -3,6 +3,7 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import re
 import time
@@ -13,10 +14,11 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from zipfile import BadZipFile, ZipFile
 
 from .candidates import candidates
 from .learning import NY, POOL_LIMIT, STATE, category, key, performance, read, records, save, stamp
-from .sources import AGENT, MANIFEST, Unavailable, load_puzzle
+from .sources import AGENT, MANIFEST, Unavailable, archive_prompts, load_puzzle
 
 WIKI = "https://en.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
@@ -24,8 +26,10 @@ GBIF = "https://api.gbif.org/v1/species/search"
 BOOKS = "https://openlibrary.org/search.json"
 LEXICON = "https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-all-titles-in-ns0.gz"
 JOBS = "https://www.onetcenter.org/dl_files/database/db_31_0_csv/job_titles.csv"
+WORDNET = "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+WORDNET_SHA = "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59"
 MAX_QUERIES = 12
-MAX_REQUESTS = 40
+MAX_REQUESTS = 52
 MAX_NEW = 250
 STOP = set("name a an the that has have of or with in on at for and who where you your its by to is are can "
            "one some type something people get it from like any which their whose than over under".split())
@@ -81,9 +85,8 @@ def plan(current, history, past, day):
     weakness = summary["categories"]
     def gap(prompt):
         return weakness.get(category(prompt), {}).get("gapPerRound", 0)
-    weak = sorted((r for d in reversed(history[-30:]) for r in d["rounds"]
-                   if r["points"] < r.get("ceiling", 100)),
-                  key=lambda r: (r.get("ceiling", 100)-r["points"], gap(r["prompt"])), reverse=True)
+    weak = [r for d in reversed(history[-30:]) for r in d["rounds"] if r["points"] < r.get("ceiling", 100)]
+    weak.sort(key=lambda r: r.get("ceiling", 100)-r["points"], reverse=True)
     ordered = sorted(current, key=gap, reverse=True)
     prompts = list(dict.fromkeys(ordered + [r["prompt"] for r in weak]))
     options = []
@@ -92,8 +95,16 @@ def plan(current, history, past, day):
         if not phrase:
             continue
         words = phrase.split()
-        focus = next((w for w in words if len(w) >= 3 and w not in ("word", "double", "played")), words[-1])
+        generic = {"word", "double", "played", "way", "real", "fictional", "spoken", "designed", "physically"}
+        focus = next((w for w in words if len(w) >= 3 and w not in generic), words[-1])
         queries = [("Wikipedia", "list of " + phrase), ("Wikidata", focus)]
+        if topic == "occupations":
+            context = " ".join(w for w in words if w not in ("job", "occupation", "profession", "career"))
+            queries = [("Wikipedia", f"occupations {context} workers"), ("Wikidata", context or "occupation")]
+        elif "something" in prompt.lower() and len(words) <= 3:
+            verb = focus.removesuffix("s")
+            queries = [("Wikipedia", f"{verb} mechanism"), ("Wikipedia", f"{verb} animal anatomy"),
+                       ("Wikidata", verb)]
         if topic == "nature":
             queries.insert(0, ("GBIF", focus))
         if re.search(r"book|novel|author|literature", phrase):
@@ -131,7 +142,7 @@ class Names(HTMLParser):
         self.names = []
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("th", "td", "b", "i", "li") or (tag == "a" and dict(attrs).get("href", "").startswith(("/wiki/", "./"))):
+        if tag in ("th", "td", "b", "i") or (tag == "a" and dict(attrs).get("href", "").startswith(("/wiki/", "./"))):
             self.captures.append((tag, []))
 
     def handle_data(self, data):
@@ -186,6 +197,10 @@ def clean(raw):
         return ""
     if any(c in name for c in "<>{}|=/") or name.lower().startswith(("http", "edit ", "list of ")):
         return ""
+    if re.match(r"^(?:\d+(?:\.\d+)*\s|\(|\W+$)", name) or name.endswith((".", ",")):
+        return ""
+    if name.casefold() in {"unreliable source", "citation needed", "present location", "external links", "see also"}:
+        return ""
     return name
 
 
@@ -213,11 +228,43 @@ def catalogue_names(source, cache, net, day):
             path.unlink(missing_ok=True)
             raise
     else:
+        modifiers, roles = Counter(), Counter()
         with path.open(encoding="utf-8-sig", newline="") as f:
             for row in csv.DictReader(f):
+                words = row["Job Title"].casefold().split()
+                if len(words) == 2 and all(word.isalpha() for word in words):
+                    modifiers[words[0]] += 1
+                    roles[words[1]] += 1
                 for field in ("Job Title", "Short Title", "Title"):
                     if row[field]:
                         yield row[field], url
+        if source == "O*NET combinations":
+            endings = [role for role, uses in roles.most_common(750) if uses >= 4]
+            for prefix, count in modifiers.most_common(1800):
+                if count >= 4:
+                    for role in endings:
+                        yield f"{prefix} {role}", url
+
+
+def biological_terms(cache, net):
+    path = cache / "wordnet.zip"
+    data = path.read_bytes() if path.exists() else net.get(WORDNET, limit=12_000_000)
+    if hashlib.sha256(data).hexdigest() != WORDNET_SHA:
+        path.unlink(missing_ok=True)
+        raise Unavailable("WordNet checksum mismatch")
+    if not path.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    animals, body = set(), set()
+    with ZipFile(path) as archive, archive.open("wordnet/data.noun") as lines:
+        for line in lines:
+            # WordNet lexicographer files 05 and 08 describe animals and anatomy.
+            if line[9:11] not in (b"05", b"08") or not line[:8].isdigit():
+                continue
+            cols = line.decode("ascii").split()
+            group = animals if cols[1] == "05" else body
+            group.update(w for w in cols[4:4+2*int(cols[3], 16):2] if w.isalpha() and w.islower())
+    return animals, body | {w + "s" for w in body}
 
 
 def grade_catalogues(tables, prompts, pool, pending, cache, net, day, started, errors):
@@ -226,12 +273,34 @@ def grade_catalogues(tables, prompts, pool, pending, cache, net, day, started, e
         for answer, points in table.items():
             index.setdefault(answer.casefold(), []).append((i, points))
     sources = ["Wiktionary"]
-    if any(re.search(r"\b(job|profession|occupation|career)\b", q, re.I) for q in prompts):
-        sources.append("O*NET")
+    if any(category(q) == "occupations" for q in prompts):
+        sources.extend(["O*NET", "O*NET combinations"])
+    # Join the two vocabularies on the verifier index instead of materializing
+    # billions of pairs. Both components must be independently attested.
+    prefixes = {}
+    if any(category(q) in ("health", "nature") or "something" in q.lower() for q in prompts):
+        try:
+            animals, parts = biological_terms(cache, net)
+            for text in index:
+                noun, _, part = text.rpartition(" ")
+                if part in parts and noun.split(" ")[-1] in animals:
+                    prefixes.setdefault(noun, []).append(part)
+        except (OSError, ValueError, BadZipFile, Unavailable) as exc:
+            errors.append(f"WordNet: {str(exc)[:140]}")
     for source in sources:
         try:
             for name, url in catalogue_names(source, cache, net, day):
-                matches = index.get(name.casefold())
+                folded = name.casefold()
+                if source == "Wiktionary" and folded in prefixes:
+                    for part in prefixes[folded]:
+                        phrase = f"{name} {part}"
+                        i, _ = max(index[phrase.casefold()], key=lambda m: m[1])
+                        k = key(phrase)
+                        if k not in pool and k not in pending and clean(phrase) == phrase:
+                            pending[k] = dict(name=phrase, source="WordNet + Wiktionary", url=WORDNET,
+                                              vocabulary=url, query=terms(prompts[i]), topic=category(prompts[i]),
+                                              firstSeen=started)
+                matches = index.get(folded)
                 if matches and clean(name) == name:
                     k = key(name)
                     if k not in pool and k not in pending:
@@ -249,7 +318,7 @@ def run(day, directory, cache):
         print(f"Research already completed for {day}")
         return
     poolpath = directory / "candidates.json"
-    pool = {key(r["name"]): r for r in read(poolpath, [])}
+    pool = {key(r["name"]): r for r in read(poolpath, []) if "grade" in r or clean(r["name"])}
     net = Budget()
     history = [r for r in records() if r["date"] <= day]
     recent = [r for r in history if r["date"] < day]
@@ -266,7 +335,12 @@ def run(day, directory, cache):
         current = [r["prompt"] for r in manifest["prompts"]]
     except (OSError, ValueError, KeyError, TypeError, Unavailable) as exc:
         errors.append(f"Prompt retrieval: {str(exc)[:140]}")
-        current = []
+        try:
+            _, titles, _ = archive_prompts(day, net.get)
+            current = [t for _, t in titles]
+        except (OSError, Unavailable, ValueError) as fallback:
+            errors.append(f"Archive: {str(fallback)[:140]}")
+            current = []
     tasks = plan(current, recent, ledger["queries"], day)
     success = 0
     for source, query, prompt in tasks:
@@ -290,20 +364,46 @@ def run(day, directory, cache):
         stats["queries"] += 1
         ledger["queries"].append(dict(date=day, source=source, query=query, prompt=prompt,
                                       extracted=len(pending)-before, ok=ok))
-    # Freeze discovery before asking the independent grader any questions.
     evaluation_day = day if current else (recent[-1]["date"] if recent else None)
     evaluated = False
+    replay = []
+    # One previously missed round per run, with a cooldown. Keep retrospective
+    # improvements separate from points actually earned at publication time.
+    reviewed = {(trial["date"], trial["round"]) for run in ledger["runs"][-28:]
+                for trial in run.get("replays", [])}
+    missed = [(d["date"], r) for d in reversed(recent[-30:]) for r in d["rounds"]
+              if r["points"] < r.get("ceiling", 100) and (d["date"], r["round"]) not in reviewed]
+    if missed and current:
+        prior_day, previous = max(missed, key=lambda x: x[1].get("ceiling", 100)-x[1]["points"])
+        try:
+            questions, scores, _ = load_puzzle(prior_day, fetch=net.get)
+            number = previous["round"]
+            table = scores[number-1]
+            if questions[number-1] != previous["prompt"] or table.get(previous["answer"]) != previous["points"]:
+                raise Unavailable("Saved result no longer matches prior grading data")
+            historical = (prior_day, previous, table)
+        except (OSError, ValueError, KeyError, TypeError, Unavailable) as exc:
+            errors.append(f"Optional replay: {str(exc)[:140]}")
+            historical = None
+    else:
+        historical = None
     if evaluation_day:
         try:
             prompts, tables, _ = load_puzzle(evaluation_day, fetch=net.get)
+            targets = [(evaluation_day, i) for i in range(1, 8)]
+            if historical:
+                prior_day, previous, table = historical
+                prompts.append(previous["prompt"])
+                tables.append(table)
+                targets.append((prior_day, previous["round"]))
             grade_catalogues(tables, prompts, pool, pending, cache, net, day, started, errors)
             evaluated = True
-            for i, table in enumerate(tables, 1):
+            for (target_day, i), table in zip(targets, tables, strict=True):
                 for answer, score in table.items():
                     k = key(answer)
                     row = pending.get(k) or pool.get(k)
                     if row and row["name"].casefold() == answer.casefold() and score > row.get("grade", {}).get("points", 0):
-                        row["grade"] = dict(date=evaluation_day, round=i, points=score)
+                        row["grade"] = dict(date=target_day, round=i, points=score)
         except (OSError, ValueError, KeyError, TypeError, Unavailable) as exc:
             errors.append(f"Optional grading: {str(exc)[:140]}")
     if pending:
@@ -314,9 +414,9 @@ def run(day, directory, cache):
     groups = {}
     for row in pending.values():
         grade = row.get("grade", {})
-        groups.setdefault((grade.get("points", 0), grade.get("round", 0)), []).append(row)
+        groups.setdefault((grade.get("points", 0), grade.get("round", row["query"])), []).append(row)
     incoming = []
-    exploration = min(40, len(groups.get((0, 0), [])))
+    exploration = min(40, sum(len(rows) for (s, _), rows in groups.items() if s == 0))
     for score in sorted({s for s, _ in groups}, reverse=True):
         limit = MAX_NEW - exploration if score else MAX_NEW
         buckets = [iter(rows) for (s, _), rows in groups.items() if s == score]
@@ -333,12 +433,17 @@ def run(day, directory, cache):
         row["firstSeen"] = available
         pool[key(row["name"])] = row
     retained = sorted(pool.values(), key=lambda r: (r.get("grade", {}).get("points", 0), r["firstSeen"]), reverse=True)[:POOL_LIMIT]
+    if historical and evaluated:
+        evidence = {r["name"].casefold(): r["source"] for r in retained}
+        best = max((points for a, points in historical[2].items() if a.casefold() in evidence), default=0)
+        replay.append(dict(date=prior_day, round=previous["round"], published=previous["points"],
+                           withResearch=max(previous["points"], best), gain=max(0, best-previous["points"])))
     stats.update(new=len(incoming), verified=sum("grade" in r for r in incoming), requests=net.requests)
     by_source = Counter(r["source"] for r in incoming)
     status = "ok" if success or evaluated or not tasks and (current or recent) else "failed"
     log = dict(date=day, startedAt=started, finishedAt=stamp(), status=status,
                gradedAgainst=evaluation_day if evaluated else None, additionsBySource=dict(by_source),
-               **stats, errors=errors)
+               replays=replay, **stats, errors=errors)
     ledger["runs"] = (ledger["runs"] + [log])[-90:]
     ledger["queries"] = ledger["queries"][-1100:]
     ledger["pages"] = (ledger["pages"] + sorted(new_pages - pages))[-400:]

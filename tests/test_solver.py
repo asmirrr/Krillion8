@@ -13,6 +13,20 @@ from krillion8.sources import Unavailable, load_puzzle
 
 
 class SolverTests(unittest.TestCase):
+    def test_archive_identity_bound_to_date_position_and_heading(self):
+        from krillion8.sources import archive_prompts
+        day = "2026-12-15"
+        html = '<link rel="canonical" href="https://krillionanswers.com/today/">' + "".join(
+            f'<h2><a href="/today/{day}/{i}/">Question {i}</a></h2>' for i in range(1, 8))
+        metadata = '{"id":"daily:2026-12-15:p1","position":1,"question":"Question 1","slug":"original"}'
+        _, _, identities = archive_prompts(day, lambda url: (html + metadata).encode())
+        self.assertEqual(identities, {1: "original"})
+        for malformed in [metadata.replace("Question 1", "Other"), metadata.replace("15:p1", "16:p1"),
+                          metadata.replace("position\":1", "position\":3")]:
+            self.assertFalse(archive_prompts(day, lambda url: (html + malformed).encode())[2])
+        with self.assertRaises(Unavailable):
+            archive_prompts(day, lambda url: html.replace("/7/", "/6/").encode())
+
     def test_search_maximizes_verified_points_and_ignores_unproposed_answers(self):
         tables = [{"Missed": 100, "Best": 85, "Other": 10}, {"Other": 100}]
         guesses = [(g, "Wikipedia") for g in ["absent", "OTHER", "BEST"]]

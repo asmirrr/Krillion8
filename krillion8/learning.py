@@ -72,7 +72,40 @@ def eligible(path, day, cutoff=None):
         return []
 
 
+def remember_dive(path, record, tables):
+    """Learn from the completed round only after its verified result is saved."""
+    lessons = read(path, {})
+    day = record["date"]
+    if day in lessons:
+        return
+    entries = []
+    for row, table in zip(record["rounds"], tables, strict=True):
+        n = row["round"]
+        selected = [row["answer"]]
+        if row["points"] < row["ceiling"]:
+            selected.extend(sorted(a for a, s in table.items() if s == row["ceiling"])[:3])
+        for answer in selected:
+            entries.append(dict(name=answer, points=table[answer], round=n,
+                                source=record["sources"]["grading"] + f"p{n}.json"))
+    lessons[day] = dict(learnedAt=stamp(), entries=entries)
+    save(path, {d: lessons[d] for d in sorted(lessons)[-180:]})
+
+
+def prior_lessons(path, day, cutoff=None):
+    try:
+        names = set()
+        for d, lesson in read(path, {}).items():
+            acquired = datetime.fromisoformat(lesson["learnedAt"])
+            if d < day and acquired.astimezone(NY).date().isoformat() <= day and (not cutoff or acquired <= cutoff):
+                names.update(row["name"] for row in lesson["entries"] if isinstance(row["name"], str))
+        return [(name, "research/completed dives") for name in sorted(names)]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        print("Historical learning unavailable; continuing without it")
+        return []
+
+
 TOPICS = {
+    "occupations": r"\b(job|jobs|profession|occupation|career|trade|worker)\b",
     "geography": r"countr(?:y|ies)|border|coast|geograph|city|cities|capital|island|landmark|river",
     "nature": r"animal|species|plant|pepper|fruit|vegetable|bird|fish|flower|tree|insect",
     "health": r"medical|body|bone|dentist|surgery|cosmetic|procedure|disease",

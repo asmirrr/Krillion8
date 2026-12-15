@@ -35,6 +35,7 @@ jobs:
           path: |
             .cache/wiktionary-*.gz
             .cache/onet-31.csv
+            .cache/wordnet.zip
           key: research-catalogues-v1-${{ steps.corpus.outputs.month }}
       - run: python -m krillion8.research
         id: collect

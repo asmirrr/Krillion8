@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 from .candidates import candidates
 from .sources import SCORES, Unavailable, load_puzzle
-from .learning import STATE, SOLUTIONS, eligible, read, record_event, stamp
+from .learning import STATE, SOLUTIONS, eligible, prior_lessons, read, record_event, remember_dive, stamp
 
 
 def puzzle_day(now):
@@ -108,7 +108,8 @@ def main():
         archived = read(SOLUTIONS / f"{day}.json", {})
         cutoff = datetime.fromisoformat(archived["verifiedAt"]) if archived.get("verifiedAt") else None
         pool = eligible(args.state / "candidates.json", day, cutoff)
-        rounds = solve(prompts, tables, chain(candidates(day, args.cache), pool))
+        past = prior_lessons(args.state / "lessons.json", day, cutoff)
+        rounds = solve(prompts, tables, chain(candidates(day, args.cache), pool, past))
     except Exception as error:
         record_event(args.log, day, "failed", error)
         raise
@@ -116,6 +117,12 @@ def main():
                   sources=sources, retrievedAt=retrieved, verifiedAt=stamp())
     publish(record, args.output)
     record_event(args.log, day, "solved", record["total"])
+    if args.output.resolve() == SOLUTIONS.resolve() or args.state != STATE:
+        try:
+            remember_dive(args.state / "lessons.json", record, tables)
+        except (ValueError, TypeError, KeyError, AttributeError, OSError) as error:
+            print(f"Post-solve learning failed: {error}")
+            record_event(args.log, day, "learning failed", error)
     print(f"Verified {day}: seven rounds, {record['total']}/700")
 
 

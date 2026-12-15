@@ -10,6 +10,28 @@ from krillion8.sources import Unavailable
 
 
 class ResearchTests(unittest.TestCase):
+    def test_targeted_profession_query_and_first_missed_round(self):
+        prompt = "Name a job where you use a flashlight"
+        history = [dict(date="2026-12-01", total=85, rounds=[
+            dict(prompt=prompt, points=85, candidateSource="Wikipedia")])]
+        plan = r.plan([f"Name food {i}" for i in range(7)], history, [], "2026-12-02")
+        self.assertIn(("Wikipedia", "occupations use flashlight workers", prompt), plan)
+
+    def test_compositions_require_external_support_and_exact_grade(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            csv = "Job Title,Short Title,Title\n" + "Rail Worker,,Staff\nStreet Cleaner,,Staff\n" * 5
+            (cache / "onet-31.csv").write_text(csv)
+            self.assertIn(("rail cleaner", r.JOBS), list(r.catalogue_names(
+                "O*NET combinations", cache, r.Budget(), "2026-12-01")))
+            pending = {}
+            with patch.object(r, "biological_terms", return_value=({"duck"}, {"wings"})), \
+                 patch.object(r, "catalogue_names", return_value=[("Wood duck", "vocabulary")]):
+                r.grade_catalogues([{"Wood duck wings": 85, "Wild duck wings": 100, "Wood duck outfit": 60}],
+                                   ["Name an animal part"], {}, pending, cache, r.Budget(), "2026-12-01", "", [])
+            self.assertEqual(set(pending), {"wood duck wings"})
+            self.assertEqual(pending["wood duck wings"]["source"], "WordNet + Wiktionary")
+
     def test_plan_covers_current_prompts_and_learns_from_gaps(self):
         prompts = ["Name a river", "Name a plant species", "Name a book author", "Name a song",
                    "Name a company", "Name a car", "Name an actor"]

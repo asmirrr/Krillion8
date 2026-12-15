@@ -59,4 +59,4 @@ jobs:
           exit 1
       - name: Publish verified records and solver events
         if: ${{ !cancelled() }}
-        run: bash .github/scripts/publish-data.sh public/solutions state/solver-events.json
+        run: bash .github/scripts/publish-data.sh public/solutions state/solver-events.json state/lessons.json
