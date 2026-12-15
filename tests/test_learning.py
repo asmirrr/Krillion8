@@ -47,3 +47,10 @@ class LearningTests(unittest.TestCase):
                 record_event(path, "2026-12-09", "failed", str(i))
             events = json.loads(path.read_bytes())
             self.assertEqual((len(events), events[0]["detail"], events[-1]["detail"]), (90, "5", "94"))
+
+    def test_broken_monitoring_cannot_interrupt_publication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "solver.json"
+            path.write_text("damaged")
+            record_event(path, "2026-12-09", "retrieved")
+            self.assertEqual(path.read_text(), "damaged")

@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-10",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a fizzy drink",
+      "answer": "Selters",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a city that ends in O",
+      "answer": "Tuxedo",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name an electronic device you wear",
+      "answer": "AI pin",
+      "points": 85,
+      "candidateSource": "prior dives",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name an East Asian food or drink",
+      "answer": "Ca",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name something you rub or wipe your body with to get clean",
+      "answer": "Otjize",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a field of science",
+      "answer": "Garbology",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a game you can play without any equipment",
+      "answer": "Prisoner's base",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 670,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-10/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-10-question/"
+  },
+  "retrievedAt": "2026-12-15T21:38:08.325882+00:00",
+  "verifiedAt": "2026-12-15T21:38:35.401629+00:00"
+}

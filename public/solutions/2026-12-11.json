@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-11",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a person who lived before the year 1 AD",
+      "answer": "Arrhichion",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a country with a J, Q, X, or Z in its name",
+      "answer": "Tajikistan",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name something with a built-in drain",
+      "answer": "Piscina",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name an animal with at least 8 arms, legs, or tentacles in total",
+      "answer": "Pink Floyd pistol shrimp",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a type of paint (colors don’t count)",
+      "answer": "Kohl",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a man-made structure over 150 metres (about 492 feet) tall",
+      "answer": "ARO",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a flower that naturally blooms yellow or white",
+      "answer": "Potato",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 670,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-11/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-11-question/",
+    "promptIdentity": "https://krillionanswers.com/archive/2026-12-11/"
+  },
+  "retrievedAt": "2026-12-15T21:38:37.904852+00:00",
+  "verifiedAt": "2026-12-15T21:39:06.049958+00:00"
+}

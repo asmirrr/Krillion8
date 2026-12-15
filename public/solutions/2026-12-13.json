@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-13",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a body part in the human digestive system",
+      "answer": "Tubarial salivary gland",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a type of animal that talks in The Lion King, Finding Nemo, or Kung Fu Panda",
+      "answer": "Arowana",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a brown or black sauce, dip, or condiment",
+      "answer": "Monkey gland sauce",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a country that starts and ends with a consonant (Y counts)",
+      "answer": "Turkmenistan",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name an object with a hinge",
+      "answer": "Misericord",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a sport or event scored by height, distance, or accuracy (scoring zones or closest to a target)",
+      "answer": "Tejo",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name something a chat app lets you do to a message before or after it’s sent",
+      "answer": "Bump",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    }
+  ],
+  "total": 685,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-13/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-13-question/",
+    "promptIdentity": "https://krillionanswers.com/archive/2026-12-13/"
+  },
+  "retrievedAt": "2026-12-15T21:39:09.122892+00:00",
+  "verifiedAt": "2026-12-15T21:39:32.773032+00:00"
+}

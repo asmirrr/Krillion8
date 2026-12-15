@@ -46,9 +46,12 @@ def key(name):
 def record_event(path, day, event, detail=""):
     if path is None:
         return
-    events = read(path, [])
-    events.append(dict(time=stamp(), date=day, event=event, detail=str(detail)[:300]))
-    save(path, events[-90:])
+    try:
+        events = read(path, [])
+        events.append(dict(time=stamp(), date=day, event=event, detail=str(detail)[:300]))
+        save(path, events[-90:])
+    except (ValueError, AttributeError, OSError) as error:
+        print(f"Could not append {event} to {path}: {error}")
 
 
 def eligible(path, day, cutoff=None):
@@ -157,7 +160,10 @@ if __name__ == "__main__":
     archive = records()
     summary = performance(archive)
     events = read(STATE / "solver-events.json", [])
-    research = read(STATE / "research.json", {}).get("runs", [])
+    try:
+        research = read(STATE / "research.json", {}).get("runs", [])
+    except (OSError, AttributeError, ValueError):
+        research = []
     def latest(values):
         return max((v for v in values if v), default=None)
     summary["lastRetrieval"] = latest([r.get("retrievedAt") for r in archive]
