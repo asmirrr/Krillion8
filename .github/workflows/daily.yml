@@ -1,10 +1,7 @@
 name: Daily Krillion
 on:
   schedule:
-    - cron: '43 0 * * *'
-      timezone: America/New_York
-    - cron: '43 12 * * *'
-      timezone: America/New_York
+    - cron: '43 4,5,16,17 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -27,24 +24,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
+      - name: Skip the other daylight-saving schedule
+        id: gate
+        if: github.event_name == 'schedule'
+        run: echo "run=$([[ "$(TZ=America/New_York date +%H)" =~ ^(00|12)$ ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.run != 'false'
         with:
           ref: main
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run != 'false'
         with:
           python-version: '3.13'
       - name: Test solver
+        if: steps.gate.outputs.run != 'false'
         run: |
           python -m unittest discover -s tests -p test_solver.py -v
           python -m unittest discover -s tests -p test_learning.py -v
       - name: Select corpus cache
+        if: steps.gate.outputs.run != 'false'
         id: corpus
         run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
+        if: steps.gate.outputs.run != 'false'
         with:
           path: .cache/enwiki-titles.gz
           key: enwiki-titles-v1-${{ steps.corpus.outputs.month }}
       - name: Retrieve, solve and verify
+        if: steps.gate.outputs.run != 'false'
         env:
           REQUESTED_DATE: ${{ inputs.date }}
         shell: bash
@@ -58,5 +65,5 @@ jobs:
           done
           exit 1
       - name: Publish verified records and solver events
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.gate.outputs.run != 'false' }}
         run: bash .github/scripts/publish-data.sh public/solutions state/solver-events.json state/lessons.json

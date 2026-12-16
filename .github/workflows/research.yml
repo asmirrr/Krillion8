@@ -1,8 +1,7 @@
 name: Daily research
 on:
   schedule:
-    - cron: '23 0 * * *'
-      timezone: America/New_York
+    - cron: '23 4,5 * * *'
   workflow_dispatch:
     inputs:
       validate:
@@ -17,25 +16,37 @@ concurrency:
 jobs:
   research:
     if: github.ref == 'refs/heads/main'
+    env:
+      TZ: America/New_York
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
       contents: write
     steps:
+      - name: Skip the other daylight-saving schedule
+        if: github.event_name == 'schedule' && (github.event.schedule == '23 4,5 * * *')
+        id: gate
+        run: echo "run=$([ "$(date +%H)" = 00 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.run != 'false'
         with:
           ref: main
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run != 'false'
         with:
           python-version: '3.13'
       - run: python -m unittest discover -s tests -v
+        if: steps.gate.outputs.run != 'false'
       - id: corpus
+        if: steps.gate.outputs.run != 'false'
         run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
+        if: steps.gate.outputs.run != 'false'
         with:
           path: .cache/enwiki-titles.gz
           key: enwiki-titles-v1-${{ steps.corpus.outputs.month }}
       - uses: actions/cache@v4
+        if: steps.gate.outputs.run != 'false'
         with:
           path: |
             .cache/wiktionary-*.gz
@@ -43,7 +54,7 @@ jobs:
             .cache/wordnet.zip
           key: research-catalogues-v1-${{ steps.corpus.outputs.month }}
       - name: Validate a fresh research pass
-        if: inputs.validate
+        if: inputs.validate && steps.gate.outputs.run != 'false'
         run: |
           python -m krillion8.research --state .cache/validation
           python -m krillion8.research --state .cache/validation
@@ -59,7 +70,7 @@ jobs:
           assert all(r["url"] and r["source"] and r["firstSeen"] for r in rows)
           PY
       - run: python -m krillion8.research
-        if: ${{ !inputs.validate }}
+        if: ${{ !inputs.validate && steps.gate.outputs.run != 'false' }}
         id: collect
       - name: Save discoveries and run log
         if: ${{ !cancelled() && !inputs.validate && steps.collect.outcome != 'skipped' }}
