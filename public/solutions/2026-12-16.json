@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-16",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name something you wear on your head",
+      "answer": "Ze",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a country that starts and ends with a vowel (Y doesn't count)",
+      "answer": "Antigua and Barbuda",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name something round with a hole through the middle",
+      "answer": "Rai stone",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name an illness you can catch from another person",
+      "answer": "Trench fever",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a video game where you can fish",
+      "answer": "Final Fantasy VI",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name something man-made built to fly or float in the air, excluding motorized vehicles that carry people",
+      "answer": "Tetrahedral kite",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a sport whose main competitive format is one-on-one",
+      "answer": "VX",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    }
+  ],
+  "total": 670,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-16/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-16-question/"
+  },
+  "retrievedAt": "2026-12-16T08:09:37.818431+00:00",
+  "verifiedAt": "2026-12-16T08:09:49.250784+00:00"
+}
