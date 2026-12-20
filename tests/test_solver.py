@@ -1,13 +1,17 @@
 import gzip
 import json
+import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime
+from io import StringIO
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
-from krillion8.__main__ import already_saved, publish, puzzle_day, solve
+from krillion8.__main__ import already_saved, publish, puzzle_day, solve, valid_record
 from krillion8.candidates import candidates
 from krillion8.sources import Unavailable, load_puzzle
 
@@ -36,6 +40,109 @@ class SolverTests(unittest.TestCase):
     def test_no_candidate_blocks_result(self):
         with self.assertRaises(Unavailable):
             solve(["one", "two"], [{"a": 10}, {"b": 10}], [("a", "Wikipedia")])
+
+    def test_backfill_attempts_all_dates_and_reports_old_failures(self):
+        from krillion8 import __main__ as cli
+        calls = []
+
+        def fake_solve_day(day, args):
+            calls.append(day)
+            if day == "2020-01-03":
+                raise Unavailable("mirror mismatch")
+            return True
+
+        stderr = StringIO()
+        with tempfile.TemporaryDirectory() as directory, \
+             patch.object(cli, "solve_day", side_effect=fake_solve_day), \
+             patch.object(sys, "argv", ["krillion8", "--date", "2020-01-05", "--backfill", "3",
+                                         "--log", f"{directory}/events.json"]), \
+             redirect_stderr(stderr):
+            with self.assertRaisesRegex(Unavailable, "Backfill incomplete for 2020-01-03"):
+                cli.main()
+        self.assertEqual(calls, ["2020-01-05", "2020-01-04", "2020-01-03", "2020-01-02"])
+        self.assertIn("Backfill failed for 2020-01-03: mirror mismatch", stderr.getvalue())
+
+    def test_backfill_continues_when_target_fails_and_reports_target_error(self):
+        from krillion8 import __main__ as cli
+        calls = []
+
+        def fake_solve_day(day, args):
+            calls.append(day)
+            raise Unavailable(f"unavailable: {day}")
+
+        with patch.object(cli, "solve_day", side_effect=fake_solve_day), \
+             patch.object(sys, "argv", ["krillion8", "--date", "2020-01-05", "--backfill", "2"]), \
+             redirect_stderr(StringIO()):
+            with self.assertRaisesRegex(Unavailable, "unavailable: 2020-01-05"):
+                cli.main()
+        self.assertEqual(calls, ["2020-01-05", "2020-01-04", "2020-01-03"])
+
+    def test_backfill_persists_solutions_lessons_and_skips_saved_dates(self):
+        from krillion8 import __main__ as cli
+        days = ["2020-01-05", "2020-01-04", "2020-01-03"]
+
+        def fake_puzzle(day):
+            prompts = [f"{day} q{n}" for n in range(1, 8)]
+            return prompts, [{"answer": 100} for _ in prompts], {"grading": "https://example.org/"}
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "out"
+            with patch.object(cli, "load_puzzle", side_effect=fake_puzzle) as load, \
+                 patch.object(cli, "candidates", return_value=[("answer", "Wikipedia")]), \
+                 patch.object(cli, "eligible", return_value=[]), \
+                 patch.object(cli, "prior_lessons", return_value=[]), \
+                 patch.object(sys, "argv", ["krillion8", "--date", "2020-01-05", "--backfill", "2",
+                                             "--output", str(output), "--state", str(root / "state"),
+                                             "--cache", str(root / "cache")]), \
+                 redirect_stdout(StringIO()):
+                cli.main()
+                self.assertEqual(load.call_count, 3)
+                cli.main()
+                self.assertEqual(load.call_count, 3)
+            lessons = json.loads((root / "state" / "lessons.json").read_bytes())
+            self.assertEqual(set(lessons), set(days))
+            for day in days:
+                record = json.loads((output / f"{day}.json").read_bytes())
+                self.assertTrue(valid_record(record, day))
+                self.assertEqual(record["total"], 700)
+
+    def test_solve_day_logs_invalid_existing_record_failure(self):
+        from krillion8 import __main__ as cli
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "out"
+            output.mkdir()
+            (output / "2020-01-04.json").write_text('{"date": "wrong"}')
+            args = SimpleNamespace(output=output, state=Path(directory) / "state",
+                                   cache=Path(directory) / "cache",
+                                   log=Path(directory) / "events.json")
+            with self.assertRaises(Unavailable):
+                cli.solve_day("2020-01-04", args)
+            event, = json.loads(args.log.read_bytes())
+            self.assertEqual((event["date"], event["event"]), ("2020-01-04", "failed"))
+
+    def test_backfill_plan_starts_after_latest_archive_and_honors_horizon(self):
+        from krillion8 import __main__ as cli
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            for day in ("2026-11-30", "2026-12-07", "2026-12-08"):
+                (output / f"{day}.json").write_text("{}")
+            self.assertEqual(cli.backfill_dates("2026-12-11", 30, output),
+                             ["2026-12-11", "2026-12-10", "2026-12-09"])
+            self.assertEqual(cli.backfill_dates("2026-12-11", 1, output),
+                             ["2026-12-11", "2026-12-10"])
+            self.assertEqual(cli.backfill_dates("2026-12-08", 30, output), ["2026-12-08"])
+            self.assertEqual(cli.backfill_dates("2026-12-11", 0, output), ["2026-12-11"])
+            self.assertEqual(cli.backfill_dates("2026-12-11", 2, output / "missing"),
+                             ["2026-12-11", "2026-12-10", "2026-12-09"])
+
+    def test_cli_rejects_oversized_backfill_window(self):
+        from krillion8 import __main__ as cli
+        with patch.object(sys, "argv", ["krillion8", "--backfill", "31"]), \
+             redirect_stderr(StringIO()):
+            with self.assertRaises(SystemExit) as error:
+                cli.main()
+        self.assertEqual(error.exception.code, 2)
 
     def test_corpus_excludes_target_and_future_dives(self):
         with tempfile.TemporaryDirectory() as directory:

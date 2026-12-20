@@ -1,5 +1,7 @@
 name: Performance analysis
 on:
+  # Paired UTC attempts cover 4:27 a.m. America/New_York across daylight saving
+  # time. Recomputing the snapshot is idempotent; empty diffs are not committed.
   schedule:
     - cron: '27 8,9 * * *'
   workflow_dispatch:
@@ -20,19 +22,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Skip the other daylight-saving schedule
-        id: gate
-        if: github.event_name == 'schedule'
-        run: echo "run=$([ "$(TZ=America/New_York date +%H)" = 04 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-        if: steps.gate.outputs.run != 'false'
         with:
           ref: main
       - uses: actions/setup-python@v5
-        if: steps.gate.outputs.run != 'false'
         with:
           python-version: '3.13'
       - run: python -m krillion8.learning
-        if: steps.gate.outputs.run != 'false'
       - run: bash .github/scripts/publish-data.sh state/performance.json
-        if: steps.gate.outputs.run != 'false'

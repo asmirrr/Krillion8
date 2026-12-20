@@ -1,28 +1,28 @@
 # Krillion8
 
-[Open Krillion8](https://krillion8.vercel.app) and press **Uncover** to see one verified answer for each of todayâ€™s seven Krillion prompts, in game order.
+[Open Krillion8](https://krillion8.vercel.app) and press **Uncover** to see one verified answer, its points and its prompt for each of today’s seven Krillion rounds, in game order.
 
 ## How the solver works
 
-The Daily Dive changes at midnight in New York. Players get 25 seconds per prompt. Many answers can be correct, and the game assigns their rarity tiers. Seven top-tier answers score 700 points. The publisher sometimes chooses the top answer for its story as well as its rarity. [Official game](https://krillion.io/) Â· [Official scoring FAQ](https://krillion.io/faq) Â· [Daily reset](https://krillionanswers.com/archive/)
+The Daily Dive resets at midnight in New York. Many answers can be correct, and the game assigns rarity tiers; seven top-tier answers score 700. The publisher sometimes picks the top answer for its story too. [Official game](https://krillion.io/) · [Scoring FAQ](https://krillion.io/faq) · [Daily reset](https://krillionanswers.com/archive/)
 
-1. Check the date, seven round numbers and ordered prompts against the grading archive. If Microhx is late, use KrillionAnswers' dated archive or its seven date-specific links. When wording differs, require the original prompt slug on the independent archive to match the grading heading, with the same date, position and displayed question. Any unexplained difference blocks publication. [Prompt manifest archive](https://github.com/Microhx/krillion-answers/tree/main/data/daily) Â· [Independent archive](https://krillionanswers.com/archive/) Â· [Grading archive](https://krillion.vip/krillion-archives/)
-2. Generate candidates by streaming English Wikipedia titles and redirects, including titles with their parenthetical disambiguator removed. Also enumerate country pairs from actual border relationships and names found in strictly earlier dives in a pinned historical corpus. The generator has no access to the target dayâ€™s scoring tables.
-3. Check each candidate against the round-specific accepted spellings using case-insensitive equality. Retain the highest-scoring match per round. Break ties by shorter spelling, then lexical order. The verifier checks the archiveâ€™s reported entry count for each round and rechecks the selected canonical spelling and points.
-4. Publish only when all seven rounds pass. Store the prompts, canonical answers, scores, candidate origins, source URLs and verification timestamp in `public/solutions/YYYY-MM-DD.json`. Each dated file is created atomically and an existing file is preserved.
+1. Check the date, seven round numbers and ordered prompts against the grading archive. If Microhx is late, use KrillionAnswers' dated archive. When wording differs, require the prompt slug to match the grading heading with the same date, position and question. Any unexplained difference blocks publication. [Manifest](https://github.com/Microhx/krillion-answers/tree/main/data/daily) · [Independent archive](https://krillionanswers.com/archive/) · [Grading archive](https://krillion.vip/krillion-archives/)
+2. Stream English Wikipedia titles and redirects, including titles without parenthetical disambiguators. Also enumerate country pairs from actual borders and names from strictly earlier dives in a pinned historical corpus. The generator never sees the target day’s scoring tables.
+3. Match candidates to round-specific accepted spellings by case-insensitive equality. Keep the best match per round, with ties broken by shorter spelling then lexical order. The verifier checks each round’s accepted-answer count and rechecks the chosen spelling and points.
+4. Publish only when all seven rounds pass. Store prompts, answers, scores, origins, source URLs and a verification timestamp in `public/solutions/YYYY-MM-DD.json`. Files are created atomically and never overwritten.
 
-Verification uses the public mirrorâ€™s recorded grades. The solver does not submit a game or leaderboard entry. Its score is the best found in its independent candidate pool. A new phrase absent from that pool can cost points. A round with zero verified matches, a disagreement between mirrors, or an unavailable source prevents publication for the date.
+The solver uses public mirror grades and never submits a game or leaderboard entry. Its score is the best found in its candidate pool; new phrases absent from the pool can cost points. Zero matches, mirror disagreement or an unavailable source blocks publication for that date.
 
 ### Candidate data and credits
 
-- English Wikipedia contributors supply the main-namespace title index. The first run downloads approximately 110 MB compressed and streams it from disk. Actions caches the dump by month. Delete the local `.cache/enwiki-titles.gz` to refresh it. [Wikimedia dumps](https://dumps.wikimedia.org/enwiki/latest/)
-- Country borders and common names come from mledoze/countries, distributed under ODbL. [Countries dataset and license](https://github.com/mledoze/countries)
-- Historical candidate spellings come from KrillionHQâ€™s Daily Dive Dataset, CC BY 4.0. The solver extracts short candidate names from the pinned snapshot. [StruggleYang/krillion-dataset](https://github.com/StruggleYang/krillion-dataset)
-- Daily prompt metadata comes from Microhx. Its estimated popularity scores are excluded. Krillion.vip supplies the separate tier tables. Krillion and its prompts belong to their publisher. [Microhx data notice](https://github.com/Microhx/krillion-answers/blob/main/DATA-NOTICE.md) Â· [Krillion.vip](https://krillion.vip/krillion-archives/)
+- English Wikipedia supplies the main title index (about 110 MB compressed, cached monthly; delete `.cache/enwiki-titles.gz` to refresh). [Dumps](https://dumps.wikimedia.org/enwiki/latest/)
+- Country borders and names come from mledoze/countries under ODbL. [Dataset](https://github.com/mledoze/countries)
+- Historical spellings come from KrillionHQ’s Daily Dive Dataset, CC BY 4.0. [StruggleYang/krillion-dataset](https://github.com/StruggleYang/krillion-dataset)
+- Prompt metadata comes from Microhx; popularity estimates are excluded. Krillion.vip supplies tier tables. Krillion belongs to its publisher. [Microhx notice](https://github.com/Microhx/krillion-answers/blob/main/DATA-NOTICE.md) · [Krillion.vip](https://krillion.vip/krillion-archives/)
 
 ## Run locally
 
-Use Python 3.11 or newer and run these commands from the repository root. Linux uses its system time-zone database. On Windows the requirements file installs the IANA time zones.
+Use Python 3.11 or newer from the repository root. Linux uses its system time-zone database; Windows installs IANA zones from `requirements.txt`.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -31,51 +31,50 @@ python -m krillion8
 python -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
-Open [the local website](http://127.0.0.1:8000). For a historical replay, supply the released date and a fresh output directory. The public page always requests the current New York date.
+Open [the local site](http://127.0.0.1:8000); it always requests the current New York date. For a historical replay, pass the date and a fresh output directory. Add `--backfill 7` (up to 30) to check earlier dates and fill missing records, stopping at the latest archived solution before the target. Older-date failures exit nonzero without discarding a verified target date.
 
 ```sh
 python -m krillion8 --date 2026-12-08 --output .cache/replay-check
+python -m krillion8 --date 2026-12-20 --backfill 7 --output .cache/replay-check
 ```
 
 ## Daily automation
 
-The **Daily Krillion** GitHub Action runs at **12:43 a.m. America/New_York**, with a **12:43 p.m.** recovery check for late mirrors. An already verified date exits before fetching anything. GitHub can delay schedules. Each job pins its target date and retries unavailable puzzles after 2, 10, 20 and 30 more minutes. A persistent disagreement leaves that date unpublished. The manual workflow accepts an optional released date for recovery.
+The **Daily Krillion** Action schedules UTC attempts at **4:43 and 5:43** and **16:43 and 17:43**, near **12:43 a.m.** and **12:43 p.m. America/New_York** in standard and daylight time. It does not filter on the runner clock because GitHub may start jobs late. A verified date exits before fetching. A separate backfill step checks up to thirty recent dates back to the latest archived solution, logs failures in `state/solver-events.json`, and fails the workflow if a gap remains while still publishing passing dates. The target retries after 2, 10, 20 and 30 minutes; persistent disagreements stay unpublished. Manual runs accept an optional date and backfill range.
 
-Enable Actions on the repositoryâ€™s `main` branch and allow the workflowâ€™s `contents: write` permission and pushes to that branch. It uses GitHubâ€™s built-in token. The same workflow can be run from **Actions â†’ Daily Krillion â†’ Run workflow**, or by changing the solver on `main`. Runs are serialized. Re-running a solved day checks the record and exits without creating a new commit. [GitHub scheduling documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+Enable Actions on `main` with `contents: write` and pushes allowed. The workflow uses GitHub’s token and runs from **Actions → Daily Krillion → Run workflow** or on solver changes to `main`. Runs are serialized. Re-running a solved day fills recent gaps and exits without a commit when nothing changed. [Scheduling docs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
 ## Vercel deployment
 
-Import the public GitHub repository as a Vercel project, choose **Other**, and use the repository root. The checked-in `vercel.json` serves `public/` with no install or build step. With the Vercel CLI, run `vercel link` and `vercel --prod` from the root. [Vercel Git setup](https://vercel.com/docs/git)
+Import the public repo as a Vercel project, choose **Other**, and use the repo root. `vercel.json` serves `public/` with no install or build step. With the CLI, run `vercel link` and `vercel --prod` from the root. [Vercel Git setup](https://vercel.com/docs/git)
 
-The browser requests only the current dated JSON, and only after **Uncover**. A Vercel rewrite lets it read newly committed solution files from the public GitHub branch without waiting for a frontend redeployment. GitHubâ€™s raw-file CDN can take several minutes to reflect a commit. Forks should update the rewriteâ€™s repository and branch. No Vercel secret, database or paid API is needed by the daily job.
+The browser fetches only the current dated JSON, and only after **Uncover**. A Vercel rewrite reads new solution files from GitHub without a frontend redeploy; the raw-file CDN may lag several minutes. Forks must update the rewrite’s repo and branch. No Vercel secret, database or paid API is needed by the daily job.
 
 ## Autonomous research and analysis
 
-All schedules use New York time. The research and analysis jobs run independently of the solver, on standard Linux GitHub-hosted runners. The repository is public and the website stays on Vercel Hobby. The jobs need no external accounts, API keys, model, paid search or database. GitHub supplies its short-lived token to commit generated data. The workflows stage explicit data paths. Research data stays outside the website's public directory.
+Schedules target New York times with paired UTC cron entries, so daylight saving time needs no runner-hour gate. Research and analysis run independently of the solver on standard Linux runners, with no external accounts, API keys, model, paid search or database. GitHub’s short-lived token commits explicit data paths. Research data stays outside `public/`.
 
 | Process | Schedule | Persistent output |
 | --- | --- | --- |
-| Daily research | 12:23 a.m. | `state/candidates.json`, `state/research.json` and an error log on unexpected failure |
-| Daily solver | 12:43 a.m., midday recovery | Immutable dated solutions and `state/solver-events.json` |
-| Performance analysis | After solver workflow completion and at 4:27 a.m. | `state/performance.json` |
+| Daily research | 12:23 a.m. (paired UTC attempts) | `state/candidates.json`, `state/research.json` and an error log on failure |
+| Daily solver | 12:43 a.m. and 12:43 p.m. (paired UTC attempts; backfills up to 30 recent days) | Dated solutions and `state/solver-events.json` |
+| Performance analysis | After solver runs and at 4:27 a.m. (paired UTC attempts) | `state/performance.json` |
 
-Research reads the seven current public prompts when available and up to 30 prior dives for recurring weaknesses. It prioritizes categories by points missed, generates keyword and list queries, covers current rounds before supplementary searches, and favors supplementary providers with demonstrated score gains. It uses older weaknesses when today's prompts have yet to appear. Successful queries have a 28-day cooldown and the last 400 Wikipedia page IDs suppress redundant article requests.
+Research reads the seven current prompts when available and up to 30 prior dives for weaknesses. It ranks categories by points missed, generates keyword and list queries, covers current rounds first, and favors providers with proven score gains. Successful queries cool down for 28 days; the last 400 Wikipedia page IDs suppress redundant article fetches.
 
-Wikipedia list/table display names, Wikidata labels and aliases, GBIF species names and Open Library titles and authors provide independent candidate spellings. A monthly English Wiktionary title index supplies additional lexical candidates. Occupational prompts also activate the O*NET 31.0 job-title catalogue. The grader checks names from these sources using the solver's exact case-insensitive match. An earlier grade is evidence for retention only; each new puzzle requires a fresh check. [Wikimedia dumps](https://dumps.wikimedia.org/enwiktionary/latest/) Â· [Wikidata API](https://www.wikidata.org/wiki/Wikidata:Data_access) Â· [GBIF API](https://techdocs.gbif.org/en/openapi/) Â· [Open Library API](https://openlibrary.org/developers/api) Â· [O*NET 31.0 database, USDOL/ETA, CC BY 4.0](https://www.onetcenter.org/database.html)
+Candidate spellings come from Wikipedia list/table names, Wikidata labels and aliases, GBIF species names, Open Library titles and authors, a monthly Wiktionary index, and O*NET 31.0 job titles for occupational prompts. The grader uses exact case-insensitive matching. Earlier grades affect retention only. [Wikimedia](https://dumps.wikimedia.org/enwiktionary/latest/) · [Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access) · [GBIF](https://techdocs.gbif.org/en/openapi/) · [Open Library](https://openlibrary.org/developers/api) · [O*NET 31.0, USDOL/ETA, CC BY 4.0](https://www.onetcenter.org/database.html)
 
-The store deduplicates normalized names, filters baseline matches, and keeps each candidate's spelling, source URL, query, topic and discovery timestamp. A run admits up to 250 discoveries, reserving up to 40 places for exploration. Verified discoveries receive preference and tied scores share space across rounds. The store retains up to 6,000 names. Highest recorded grade, then recency, determines retention. Research stores only short names and provenance. Both runner caches are disposable.
+The store deduplicates normalized names, filters baseline matches, and keeps spelling, source URL, query, topic and discovery time. Each run admits up to 250 discoveries, reserving up to 40 for exploration. Verified discoveries win ties; highest grade then recency governs retention up to 6,000 names. Caches are disposable.
 
-The occupation generator combines modifiers and roles occurring at least four times in two-word job titles. For anatomy questions and broad physical descriptions, it matches animal names from Wiktionary with animal and body-part vocabulary from Princeton WordNet 3.0. Both strategies require the complete phrase to pass the dated grader. A second evaluation revisits one earlier missed round per run, with a 28-run cooldown. Its retrospective gains appear only under `replays`. After publication, `state/lessons.json` remembers selected names and up to three higher-valued alternatives per missed round for use on strictly later dives. It retains the most recent 180 dives. [WordNet license](https://wordnet.princeton.edu/license-and-commercial-use) Â· [NLTK corpus mirror](https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/wordnet.zip)
+The occupation generator combines modifiers and roles appearing at least four times in two-word job titles. For anatomy and broad physical prompts, it joins Wiktionary animal names with Princeton WordNet 3.0 body-part terms and requires the full phrase to pass the grader. One earlier missed round per run is revisited with a 28-run cooldown; gains appear only under `replays`. `state/lessons.json` keeps selected names and up to three better alternatives per missed round for later dives, retaining 180 dives. [WordNet license](https://wordnet.princeton.edu/license-and-commercial-use) · [NLTK mirror](https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/wordnet.zip)
 
-Live research allows 12 generated queries and 52 HTTP attempts including grader and catalogue requests, spaces requests by at least 1.1 seconds, stops contacting a rate-limited host, and has a four-minute network window and a 12-minute job timeout. Baseline corpus downloads use the existing cache and retry policy. Search responses are limited to 4 MB. Optional catalogues have separate caps of 6â€“48 MB. The last 90 runs, 1,100 query records and 90 solver events are retained in each current snapshot. Git retains previous snapshots.
+Live research allows 12 queries and 52 HTTP attempts, spaces requests by at least 1.1 seconds, stops contacting rate-limited hosts, and has a 4-minute network window and 12-minute job timeout. Responses cap at 4 MB; optional catalogues at 6–48 MB. Snapshots keep 90 runs, 1,100 queries and 90 solver events.
 
-Run `python -m benchmarks.catalogues` for a retrospective comparison on the pinned KrillionHQ sample. It scores the original corpus against the same sampled answer tables as the added Wiktionary and O*NET names, adding prior trivia only after each date. This measures catalogue coverage on sampled tables with present-day dictionaries. Published daily gains come from the full grading tables and date-eligible pool.
+Each solution records the round’s best baseline score, chosen score, source and ceiling. Baseline misses count as zero; the difference measures research gain. `state/performance.json` lists scores, mean, source wins, extra points and category gaps; `state/research.json` logs queries, duplicates, discoveries, verifications and errors. Actions logs runner, test and publication failures.
 
-Every new solution records each round's best baseline score, chosen score, source, and available ceiling in the same solve. A baseline miss counts as zero. Their difference measures additional points attributable to research on the same prompts. Earlier-format records contribute to the historical average with zero attributed gain. The analysis file lists daily scores, historical mean, source wins and extra points, and average gaps by category. The research log records queries, duplicates, new names, verification counts and errors. GitHub Actions records runner, test and Git publication failures.
+Same-day discoveries count only if committed before checkout. Missing or malformed pools fall back to the original search. Replays exclude future or late discoveries. Research and analysis never edit solver code or results. A 700 needs seven real 100-point matches.
 
-The solver can use same-day discoveries that reached Git before its checkout. A missing or malformed optional pool falls back to the original search. Historical replays exclude future discoveries and discoveries later than an existing resultâ€™s verification timestamp. Research and analysis never edit solver code or published results. A verified 700 requires seven actual 100-point matches.
-
-Run the processes from the repository root. For independent experiments, pass `--state .cache/trial` to both research and the solver, and `--output .cache/trial-results` to the solver. To exercise live requests and duplicate prevention on an ephemeral runner, select **Daily research â†’ Run workflow â†’ validate**. Validation writes only to disposable storage.
+For experiments, pass `--state .cache/trial` to research and solver and `--output .cache/trial-results` to the solver. To test live requests without changing data, choose **Daily research → Run workflow → validate**.
 
 ```sh
 python -m krillion8.research
@@ -84,4 +83,4 @@ python -m krillion8.learning
 python -m unittest discover -s tests -v
 ```
 
-GitHub schedules use paired UTC times with a New York local-hour gate to accommodate daylight saving time. GitHub may delay or drop scheduled runs.
+Paired UTC schedules avoid local cron fields. Delayed or duplicate runs are safe: completed dates and research passes exit early, and analysis commits only on change. Backfill repairs recent gaps up to 30 days. GitHub may still delay or drop schedules.

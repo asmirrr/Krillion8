@@ -1,5 +1,8 @@
 name: Daily Krillion
 on:
+  # Paired UTC attempts cover 12:43 a.m. and 12:43 p.m. America/New_York
+  # across daylight saving time. Do not gate on the runner clock: GitHub can
+  # delay scheduled jobs by hours, and completed dates exit early.
   schedule:
     - cron: '43 4,5,16,17 * * *'
   workflow_dispatch:
@@ -7,6 +10,11 @@ on:
       date:
         description: Optional released date to recover
         required: false
+        type: string
+      backfill:
+        description: Also fill missing dives from this many previous days (0-30)
+        required: false
+        default: '30'
         type: string
   push:
     branches: [main]
@@ -23,47 +31,49 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    env:
+      REQUESTED_DATE: ${{ inputs.date }}
+      BACKFILL_DAYS: ${{ inputs.backfill }}
     steps:
-      - name: Skip the other daylight-saving schedule
-        id: gate
-        if: github.event_name == 'schedule'
-        run: echo "run=$([[ "$(TZ=America/New_York date +%H)" =~ ^(00|12)$ ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-        if: steps.gate.outputs.run != 'false'
         with:
           ref: main
       - uses: actions/setup-python@v5
-        if: steps.gate.outputs.run != 'false'
         with:
           python-version: '3.13'
       - name: Test solver
-        if: steps.gate.outputs.run != 'false'
         run: |
           python -m unittest discover -s tests -p test_solver.py -v
           python -m unittest discover -s tests -p test_learning.py -v
       - name: Select corpus cache
-        if: steps.gate.outputs.run != 'false'
         id: corpus
         run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
-        if: steps.gate.outputs.run != 'false'
         with:
           path: .cache/enwiki-titles.gz
           key: enwiki-titles-v1-${{ steps.corpus.outputs.month }}
-      - name: Retrieve, solve and verify
-        if: steps.gate.outputs.run != 'false'
-        env:
-          REQUESTED_DATE: ${{ inputs.date }}
+      - name: Retrieve, solve and verify target date
+        id: solve
         shell: bash
         run: |
           set -eu
           day=${REQUESTED_DATE:-$(TZ=America/New_York date +%F)}
-          [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
           for delay in 0 120 600 1200 1800; do
             sleep "$delay"
-            if python -m krillion8 --date "$day" --log state/solver-events.json; then exit 0; fi
+            status=0
+            python -m krillion8 --date "$day" --log state/solver-events.json || status=$?
+            if [ "$status" -eq 0 ]; then exit 0; fi
+            if [ "$status" -ne 1 ]; then exit "$status"; fi
           done
           exit 1
+      - name: Backfill recent missing dives
+        id: backfill
+        if: ${{ !cancelled() && steps.solve.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -eu
+          day=${REQUESTED_DATE:-$(TZ=America/New_York date +%F)}
+          python -m krillion8 --date "$day" --backfill "${BACKFILL_DAYS:-30}" --log state/solver-events.json
       - name: Publish verified records and solver events
-        if: ${{ !cancelled() && steps.gate.outputs.run != 'false' }}
+        if: ${{ !cancelled() && steps.solve.outcome != 'skipped' }}
         run: bash .github/scripts/publish-data.sh public/solutions state/solver-events.json state/lessons.json
