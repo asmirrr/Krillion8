@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-17",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a movie with aliens in it (1,000+ IMDb votes)",
+      "answer": "Monty Python's Life of Brian",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name something that’s naturally pink",
+      "answer": "Conch pearl",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a city or town that starts with B",
+      "answer": "Baarle-Hertog",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name something that gets shorter as you use it up (no food)",
+      "answer": "Candle clock",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a one-word food or drink that ends in I",
+      "answer": "Charqui",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a type of artwork",
+      "answer": "Fore-edge painting",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a player statistic in soccer, basketball, cricket, baseball, rugby, or American football",
+      "answer": "Maddux",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 700,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-17/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-17-question/"
+  },
+  "retrievedAt": "2026-12-20T19:12:57.422679+00:00",
+  "verifiedAt": "2026-12-20T19:13:15.591219+00:00"
+}

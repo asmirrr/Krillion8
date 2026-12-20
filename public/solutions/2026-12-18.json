@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-18",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a job where you perform for a live audience",
+      "answer": "VJ",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a fictional monkey, ape, or other non-human primate",
+      "answer": "Sir Oran Haut-ton",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name an ingredient you can add to a Subway sandwich, Chipotle bowl, or Starbucks drink",
+      "answer": "Duck",
+      "points": 85,
+      "candidateSource": "prior dives",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a country with exactly two A’s in its name",
+      "answer": "Burkina Faso",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a handbag or jewelry brand (watches don’t count as jewelry)",
+      "answer": "Joseff of Hollywood",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a TV show based on a book or comic (no manga)",
+      "answer": "The Flying Nun",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a fruit with a four- or five-letter name",
+      "answer": "Abiu",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 670,
+  "sources": {
+    "prompts": "https://raw.githubusercontent.com/Microhx/krillion-answers/main/data/daily/2026-12-18/meta.json",
+    "grading": "https://krillion.vip/today/krillion-2026-12-18-question/"
+  },
+  "retrievedAt": "2026-12-20T19:12:39.705721+00:00",
+  "verifiedAt": "2026-12-20T19:12:56.638117+00:00"
+}

@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-20",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a seafood dish",
+      "answer": "Christmas carp",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name an app with green in its icon",
+      "answer": "Ecosia",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a sport played with a ball smaller than a soccer ball",
+      "answer": "Elephant polo",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a city or town in Canada, Australia or New Zealand",
+      "answer": "Saint-Louis-du-Ha! Ha!",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name something designed to be used once and thrown away",
+      "answer": "Space Shuttle external tank",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a real-world spoken language that starts with a vowel",
+      "answer": "Ubykh",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name an app or product by Google, Microsoft or Adobe",
+      "answer": "P",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    }
+  ],
+  "total": 685,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2026-12-20/",
+    "grading": "https://krillion.vip/today/krillion-2026-12-20-question/"
+  },
+  "retrievedAt": "2026-12-20T19:12:00.920434+00:00",
+  "verifiedAt": "2026-12-20T19:12:20.001213+00:00"
+}
