@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-21",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name something you pick up by its handle",
+      "answer": "Puzzle jug",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a job that ends in -ist",
+      "answer": "Enigmatologist",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a device designed to heat something up",
+      "answer": "Kangri",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a country that ranks in its continent’s top 5 by population",
+      "answer": "Fiji",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a playing position in any professional sport (playing styles don't count)",
+      "answer": "Nightwatchman",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name something you fill with water before using it",
+      "answer": "Fou",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a movie where the main character's name is in the title (1,000+ IMDb votes)",
+      "answer": "Hercules in New York",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 685,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2026-12-21/",
+    "grading": "https://krillion.vip/today/krillion-2026-12-21-question/"
+  },
+  "retrievedAt": "2026-12-21T12:18:26.625800+00:00",
+  "verifiedAt": "2026-12-21T12:18:44.264332+00:00"
+}
