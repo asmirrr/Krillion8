@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-22",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a dessert with a one-word name",
+      "answer": "Tavukgöğsü",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a fictional couple (like Romeo and Juliet)",
+      "answer": "Ail and An",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a publicly traded company",
+      "answer": "Pinelawn Cemetery",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a living bird smaller than a chicken",
+      "answer": "Club-winged Manakin",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a TV show where the main character is a teenager (1,000+ IMDb votes)",
+      "answer": "Out of This World",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name something that has layers",
+      "answer": "Neutron star",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name one of the world’s 100 most populous cities (by the UN)",
+      "answer": "Kozhikode",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 685,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2026-12-22/",
+    "grading": "https://krillion.vip/today/krillion-2026-12-22-question/"
+  },
+  "retrievedAt": "2026-12-22T12:02:19.086794+00:00",
+  "verifiedAt": "2026-12-22T12:02:36.832210+00:00"
+}
