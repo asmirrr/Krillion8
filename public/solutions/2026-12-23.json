@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-23",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a Christmas song or carol",
+      "answer": "F&F",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name something you trim",
+      "answer": "Gi",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a country that has a coastline and isn’t an island nation",
+      "answer": "Gambia",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a kind of bar (any meaning, like a chocolate bar or a salad bar)",
+      "answer": "Idaho Spud",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a TV show where the main character is female (1,000+ IMDb votes)",
+      "answer": "Rosemary & Thyme",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a word for someone in a particular age group (like toddler)",
+      "answer": "Hobbledehoy",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name something animals can do that people can’t (natural abilities, like breathing underwater)",
+      "answer": "Brumate",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    }
+  ],
+  "total": 655,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2026-12-23/",
+    "grading": "https://krillion.vip/today/krillion-2026-12-23-question/"
+  },
+  "retrievedAt": "2026-12-23T11:48:28.134769+00:00",
+  "verifiedAt": "2026-12-23T11:48:48.175238+00:00"
+}
