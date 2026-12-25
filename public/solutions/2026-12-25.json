@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-25",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name a Christmas film",
+      "answer": "Three Wishes for Cinderella",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name an app with red in its icon",
+      "answer": "Churchill Solitaire",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a sea, gulf or bay",
+      "answer": "Useless Bay",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a food or drink served at Christmas (as part of an established cultural tradition)",
+      "answer": "Smoking bishop",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a type of place you pay to temporarily stay overnight",
+      "answer": "Böd",
+      "points": 85,
+      "candidateSource": "research/Wiktionary",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name something people get removed by a doctor or dentist (no external objects)",
+      "answer": "Cervical rib",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a country whose name contains at least 2 letters from the word “snow”.",
+      "answer": "Dominica",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 685,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2026-12-25/",
+    "grading": "https://krillion.vip/today/krillion-2026-12-25-question/",
+    "promptIdentity": "https://krillionanswers.com/archive/2026-12-25/"
+  },
+  "retrievedAt": "2026-12-25T11:46:32.080490+00:00",
+  "verifiedAt": "2026-12-25T11:46:47.088593+00:00"
+}
