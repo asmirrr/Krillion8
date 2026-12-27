@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-27",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name something that is flat and round",
+      "answer": "Voyager Golden Record",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a sign or symptom of pregnancy",
+      "answer": "Hope",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a word for a piece of something (like “slice”, single words only)",
+      "answer": "Cabbage",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name something a social media app lets you do to someone else's post or account (like follow it)",
+      "answer": "Pray",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a non-human character from a Disney animation or Pixar movie",
+      "answer": "75",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name an expense that comes with owning or driving a car",
+      "answer": "MPU",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a country with no repeated letters in its name",
+      "answer": "Uzbekistan",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 640,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2026-12-27/",
+    "grading": "https://krillion.vip/today/krillion-2026-12-27-question/"
+  },
+  "retrievedAt": "2026-12-27T11:25:23.953996+00:00",
+  "verifiedAt": "2026-12-27T11:25:42.642085+00:00"
+}
