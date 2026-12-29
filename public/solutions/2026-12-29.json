@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-29",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name something that gives off light without electricity",
+      "answer": "Adhesive tape",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name an international brand based in Europe",
+      "answer": "Caran d'Ache",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a mental health condition",
+      "answer": "Stendhal syndrome",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a pro sports team with yellow in its logo",
+      "answer": "Bodø/Glimt",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a restaurant chain that serves burgers",
+      "answer": "Burger Chef",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a chemical element with 7 or more letters",
+      "answer": "Dysprosium",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a country that shares a land border with Russia, China, Brazil, Germany, or the DRC",
+      "answer": "Myanmar",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 700,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2026-12-29/",
+    "grading": "https://krillion.vip/today/krillion-2026-12-29-question/"
+  },
+  "retrievedAt": "2026-12-29T13:00:38.893496+00:00",
+  "verifiedAt": "2026-12-29T13:01:00.357075+00:00"
+}
