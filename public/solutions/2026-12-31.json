@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-31",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name something invented in the last 100 years",
+      "answer": "Robot jockey",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name an animal with a one-word name ending in -er or -or",
+      "answer": "Hoodwinker",
+      "points": 100,
+      "candidateSource": "research/Wiktionary",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a sauce or condiment brand",
+      "answer": "UFC",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a TV show where the main character’s name is in the title (1,000+ IMDb votes)",
+      "answer": "Oshin",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a type of place covered in grass, trees, or other plants (like a forest or field)",
+      "answer": "Stumpery",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name something transparent (no liquids or gases)",
+      "answer": "Prince Rupert's drop",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a country still in 2026 when Germany enters 2027",
+      "answer": "Cape Verde",
+      "points": 100,
+      "candidateSource": "prior dives",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 700,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2026-12-31/",
+    "grading": "https://krillion.vip/today/krillion-2026-12-31-question/",
+    "promptIdentity": "https://krillionanswers.com/archive/2026-12-31/"
+  },
+  "retrievedAt": "2026-12-31T12:41:48.700164+00:00",
+  "verifiedAt": "2026-12-31T12:41:59.874668+00:00"
+}
