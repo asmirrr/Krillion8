@@ -1,0 +1,76 @@
+{
+  "date": "2027-01-02",
+  "rounds": [
+    {
+      "round": 1,
+      "prompt": "Name something you can ride that doesn’t have a motor",
+      "answer": "DZ",
+      "points": 85,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 85,
+      "ceiling": 100
+    },
+    {
+      "round": 2,
+      "prompt": "Name a problem people have with their hair or skin",
+      "answer": "Fiddler's neck",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 3,
+      "prompt": "Name a one-word animal that starts with a vowel",
+      "answer": "Olm",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 4,
+      "prompt": "Name a TV show that’s still running (including shows between seasons, 1,000+ IMDb votes)",
+      "answer": "Old Enough!",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 5,
+      "prompt": "Name a piece of sports equipment that isn’t a ball (no esports or board games)",
+      "answer": "Baseball rubbing mud",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 6,
+      "prompt": "Name a city or town with a three-syllable name (10,000+ residents)",
+      "answer": "Hartlepool",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    },
+    {
+      "round": 7,
+      "prompt": "Name a musical instrument you don’t blow into to play",
+      "answer": "Great Stalacpipe Organ",
+      "points": 100,
+      "candidateSource": "Wikipedia",
+      "baselinePoints": 100,
+      "ceiling": 100
+    }
+  ],
+  "total": 685,
+  "sources": {
+    "prompts": "https://krillionanswers.com/archive/2027-01-02/",
+    "grading": "https://krillion.vip/today/krillion-2027-01-02-question/",
+    "promptIdentity": "https://krillionanswers.com/archive/2027-01-02/"
+  },
+  "retrievedAt": "2027-01-02T11:44:22.805209+00:00",
+  "verifiedAt": "2027-01-02T11:44:37.409996+00:00"
+}
